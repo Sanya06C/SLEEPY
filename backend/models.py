@@ -31,3 +31,11 @@ class UnifiedResponseSchema(BaseModel):
 class TrendAnalysisRequest(BaseModel):
     brand_name: str
     campaign_data: List[Dict[str, Any]] # Time-series data points
+
+class ChatRequest(BaseModel):
+    message: str
+    context: Optional[Dict[str, Any]] = None
+
+class ChatResponse(BaseModel):
+    response: str
+    powered_by: str = "Featherless AI"

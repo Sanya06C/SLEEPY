@@ -1,7 +1,10 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from backend.services import get_available_brands_service, analyze_brand_service
-from backend.models import UnifiedResponseSchema
+from backend.models import UnifiedResponseSchema, ChatRequest, ChatResponse
+from backend.chatbot import chatbot
+from backend.forecasting import run_forecast, get_forecast_results
+from typing import Optional
 
 app = FastAPI(title="Trend Decline Intelligence Agent")
 
@@ -37,5 +40,39 @@ async def analyze_brand(brand_id: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-# Placeholder for compatibility if frontend still calls old route
-# But we are revamping so we prefer cleaner API.
+@app.post("/chat", response_model=ChatResponse)
+async def chat_with_ai(request: ChatRequest):
+    """
+    Chat with Featherless-powered AI assistant about campaign decline.
+    """
+    try:
+        response_text = chatbot.chat(request.message, request.context)
+        return ChatResponse(response=response_text)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/forecast/run")
+async def run_forecast_endpoint(brand_id: Optional[str] = None, periods: int = 5):
+    """
+    Run time-series forecasting on CSV data.
+    """
+    try:
+        result = run_forecast(brand_id, periods)
+        return {"status": "success", "data": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/forecast/results")
+async def get_forecast_results_endpoint():
+    """
+    Get latest forecast results.
+    """
+    try:
+        result = get_forecast_results()
+        if result is None:
+            raise HTTPException(status_code=404, detail="No forecast available. Run /forecast/run first.")
+        return {"status": "success", "data": result}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

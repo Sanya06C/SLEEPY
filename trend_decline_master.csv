@@ -1,0 +1,22 @@
+Reel_ID,Brand,Reel_Theme_Trend,Context,Views,Engagement_Level,Comment_Tone,Influencer_Collab,Notes
+NFX_01,Netflix India,Valentine’s emotional meme (“phir wahin do logo wala mausam”),Meme / Valentine’s Week,523000,High,"Mostly positive, emotional; minor repetition fatigue",No,Familiar meme format; early signs of repetition
+NFX_02,Netflix India,"Born to love, forced to war (Dhurandhar promo)",Movie Promo / Emotional Meme,1200000,Very High,"Strongly positive, admiration-heavy",No,Character-driven storytelling boosted reach
+NFX_03,Netflix India,Doodh soda humorous scene (Dhurandhar),Movie Promo / Meme-style,1500000,Very High,"Humorous, playful, remix-friendly",No,Meme framing increased shareability
+NFX_04,Netflix India,Intense dialogue clip,Movie Promo / Dialogue Scene,618000,High,Positive but less playful,No,Serious tone reduced remixability
+NFX_05,Netflix India,Laila Majnu nostalgic meme,Nostalgia Meme,1500000,Very High,"Highly emotional, nostalgic",No,Old-film nostalgia drove engagement
+NFX_06,Netflix India,Vecna vs Eleven fight scene,Action Scene / Fandom Meme,1600000,Very High,Hype-driven fandom excitement,No,Iconic action moment boosted reach
+BLK_01,Blinkit,New Year grapes meme,Festival Meme / New Year,3100000,Very High,"Positive, humorous",No,Trend-timed content with short shelf life
+BLK_02,Blinkit,Blinkit Wrapped recap,Year-in-Review / UI Trend,4600000,Very High,"Highly positive, brand appreciation",No,Borrowed Wrapped format effectively
+BLK_03,Blinkit,Dhanteras parents meme,Festival Meme / Dhanteras,185000,Medium,"Relatable, humorous",No,Seasonal relevance limited lifespan
+BLK_04,Blinkit,Influencer house-party POV,Influencer Collab / POV,2200000,High,"Positive, creator-led",Yes,Influencer-owned format boosted engagement
+BLK_05,Blinkit,Matcha DIY bar,Aesthetic Food Trend,4600000,Very High,"Aspirational, trend-positive",Yes,Rode external Matcha trend successfully
+DUO_01,Duolingo India,Ignored notification obsession meme,Absurd Mascot Meme,13100000,Very High,"Playful, meme-heavy",No,Peak viral mascot-driven trend
+DUO_02,Duolingo India,Penguin meme,Absurd Internet Meme,1300000,High,"Humorous, absurd replies",No,Late-stage meme but still effective
+DUO_03,Duolingo India,Googoo gaga audio,Audio Meme,32400,Low,"Confused, low excitement",No,Audio trend already declining
+DUO_04,Duolingo India,Reflex alignment game,Interactive Challenge,6900000,Very High,"Competitive, playful",No,Interaction mechanic drove virality
+DUO_05,Duolingo India,Autizmen group skit collab,Creator Collab Meme,1200000,High,"Positive, community-driven",Yes,Collab amplified reach
+DUO_06,Duolingo India,Akshaye Khanna edit,Pop-culture Hijack,600000,High,Pop-culture humor,No,Captured trend before decline
+SPF_01,Spotify India,Spotify Wrapped parody,Year-in-Review Trend,8200000,Very High,"Celebratory, share-heavy",No,Recurring predictable lifecycle
+SPF_02,Spotify India,Music stereotype carousel,Format Meme,2400000,High,Relatable humor,No,Format saturation after repetition
+SPF_03,Spotify India,POV mood-switch audio,POV Audio Meme,1100000,High,"Positive, meme-driven",No,Audio-aged trends decline fast
+SPF_04,Spotify India,Playlist personality cards,Visual Identity Meme,1800000,High,Aesthetic appreciation,No,Limited remix lifespan
