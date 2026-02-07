@@ -24,8 +24,11 @@ export const analyzeBrand = async (brandId) => {
     return response.data;
 };
 
-export const chatWithAI = async (message, context = null) => {
-    const response = await apiClient.post('/chat', { message, context });
+export const chatWithAI = async (message, sessionId = null) => {
+    const response = await apiClient.post('/chat', {
+        message,
+        session_id: sessionId
+    });
     return response.data;
 };
 
@@ -42,3 +45,4 @@ export const getForecastResults = async () => {
 };
 
 export default apiClient;
+

@@ -1,8 +1,0 @@
-fastapi
-uvicorn
-python-dotenv
-pydantic
-requests
-urllib3
-pandas
-numpy

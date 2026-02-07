@@ -2,14 +2,16 @@ import React from 'react';
 
 const KPICard = ({ title, value, change, positive }) => {
     return (
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <div className="flex justify-between items-start mb-4">
-                <h3 className="text-gray-500 font-medium text-xs uppercase tracking-wider">{title}</h3>
-                <span className={`text-xs font-semibold px-2 py-1 rounded-full ${positive ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}>
-                    {change}
-                </span>
+        <div className="bg-[#020617] border border-gray-800 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-shadow">
+            <h3 className="text-gray-400 font-medium text-sm mb-2">{title}</h3>
+            <div className="flex items-center justify-between">
+                <p className="text-3xl font-bold text-gray-100">{value}</p>
+                {change && (
+                    <span className={`text-sm font-semibold ${positive ? 'text-green-400' : 'text-red-400'}`}>
+                        {change}
+                    </span>
+                )}
             </div>
-            <div className="text-3xl font-bold text-gray-900 tracking-tight">{value}</div>
         </div>
     );
 };
