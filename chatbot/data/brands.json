@@ -1,0 +1,18 @@
+[
+    {
+        "id": "1",
+        "name": "Eco-Friendly Packaging",
+        "avg_sentiment": 0.8,
+        "total_volume": 1200000,
+        "growth_rate": 0.15,
+        "decline_risk": 0.2
+    },
+    {
+        "id": "2",
+        "name": "Digital Detox Apps",
+        "avg_sentiment": 0.6,
+        "total_volume": 850000,
+        "growth_rate": 0.05,
+        "decline_risk": 0.4
+    }
+]

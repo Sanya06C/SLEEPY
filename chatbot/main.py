@@ -21,6 +21,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from chatbot.routers import analysis
+app.include_router(analysis.router)
+
 class ChatRequest(BaseModel):
 
 
