@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import CircularText from './components/CircularText';
 
 const Sidebar = () => {
     const menuItems = [
@@ -52,13 +53,15 @@ const Sidebar = () => {
     ];
 
     return (
-        <div className="w-64 bg-[#020617] border-r border-gray-800 flex flex-col fixed left-0 top-0 z-50 h-screen">
-            {/* Logo Section */}
-            <div className="p-6 border-b border-gray-800">
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
-                    TrendIntel
-                </h1>
-                <p className="text-xs text-gray-500 mt-1">AI-Powered Insights</p>
+        <div className="w-64 bg-[#f5f1e8] dark:bg-[#0a0e1a] border-r border-amber-200 dark:border-blue-900/30 flex flex-col fixed left-0 top-0 z-50 h-screen transition-colors duration-300">
+            {/* Circular Rotating Logo Section */}
+            <div className="p-4 border-b border-amber-200 dark:border-blue-900/30 flex items-center justify-center">
+                <CircularText
+                    text="TrendIntel • AI Insights • "
+                    spinDuration={25}
+                    onHover="speedUp"
+                    className="w-32 h-32 text-sm"
+                />
             </div>
 
             {/* Navigation Menu */}
@@ -69,8 +72,8 @@ const Sidebar = () => {
                         to={item.path}
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 group ${isActive
-                                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/50'
-                                : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
+                                ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/50'
+                                : 'text-amber-800 dark:text-gray-400 hover:bg-amber-100 dark:hover:bg-blue-950/50 hover:text-amber-900 dark:hover:text-blue-300'
                             }`
                         }
                     >
@@ -81,14 +84,14 @@ const Sidebar = () => {
             </nav>
 
             {/* User Profile Section */}
-            <div className="p-4 border-t border-gray-800">
-                <div className="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 rounded-xl cursor-pointer transition-colors group">
-                    <div className="w-9 h-9 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm group-hover:scale-105 transition-transform">
+            <div className="p-4 border-t border-amber-200 dark:border-blue-900/30">
+                <div className="flex items-center gap-3 px-4 py-3 hover:bg-amber-100 dark:hover:bg-blue-950/50 rounded-xl cursor-pointer transition-colors group">
+                    <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-sm group-hover:scale-105 transition-transform">
                         U
                     </div>
                     <div className="flex-1">
-                        <p className="text-sm font-semibold text-gray-200">User</p>
-                        <p className="text-xs text-gray-500">Admin</p>
+                        <p className="text-sm font-semibold text-amber-900 dark:text-gray-200">User</p>
+                        <p className="text-xs text-amber-700 dark:text-gray-400">Admin</p>
                     </div>
                 </div>
             </div>

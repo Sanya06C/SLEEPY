@@ -14,11 +14,11 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0b1220] flex items-center justify-center p-4">
+        <div className="min-h-screen bg-black flex items-center justify-center p-4">
             <div className="w-full max-w-md">
-                <div className="bg-[#020617] border border-gray-800 rounded-2xl p-8 shadow-xl">
+                <div className="bg-[#0a0e1a] border border-blue-900/30 rounded-2xl p-8 shadow-xl">
                     <div className="text-center mb-8">
-                        <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent mb-2">
+                        <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent mb-2">
                             Welcome Back
                         </h1>
                         <p className="text-gray-400">Sign in to your account</p>
@@ -33,7 +33,7 @@ export default function Login() {
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full bg-[#0b1220] border border-gray-800 rounded-lg px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                className="w-full bg-black border border-blue-900/30 rounded-lg px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 placeholder="you@example.com"
                                 required
                             />
@@ -47,7 +47,7 @@ export default function Login() {
                                 type="password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full bg-[#0b1220] border border-gray-800 rounded-lg px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                className="w-full bg-black border border-blue-900/30 rounded-lg px-4 py-3 text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 placeholder="••••••••"
                                 required
                             />
@@ -55,7 +55,7 @@ export default function Login() {
 
                         <button
                             type="submit"
-                            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200"
+                            className="w-full bg-blue-600 text-white font-medium py-3 rounded-lg hover:bg-blue-700 transition-all duration-200"
                         >
                             Sign In
                         </button>
@@ -64,7 +64,7 @@ export default function Login() {
                     <div className="mt-6 text-center">
                         <p className="text-gray-400">
                             Don't have an account?{' '}
-                            <Link to="/signup" className="text-indigo-400 hover:text-indigo-300 font-medium">
+                            <Link to="/signup" className="text-blue-400 hover:text-blue-300 font-medium">
                                 Sign up
                             </Link>
                         </p>
