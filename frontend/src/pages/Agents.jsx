@@ -112,9 +112,9 @@ const Agents = () => {
                                 <p className="text-gray-600">{analysisResult.campaign_name}</p>
                             </div>
                             <div className={`px-4 py-2 rounded-full text-sm font-semibold ${analysisResult.lifecycle_stage === 'Growth' ? 'bg-green-100 text-green-700' :
-                                    analysisResult.lifecycle_stage === 'Peak' ? 'bg-blue-100 text-blue-700' :
-                                        analysisResult.lifecycle_stage === 'Decline' ? 'bg-orange-100 text-orange-700' :
-                                            'bg-red-100 text-red-700'
+                                analysisResult.lifecycle_stage === 'Peak' ? 'bg-blue-100 text-blue-700' :
+                                    analysisResult.lifecycle_stage === 'Decline' ? 'bg-orange-100 text-orange-700' :
+                                        'bg-red-100 text-red-700'
                                 }`}>
                                 {analysisResult.lifecycle_stage}
                             </div>
@@ -150,33 +150,33 @@ const Agents = () => {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                             <div className="bg-white border border-gray-200 p-4 rounded-xl">
                                 <div className="text-xs font-medium text-gray-500 mb-1">Engagement</div>
-                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers.engagement === 'High Decay' ? 'text-red-600' : 'text-green-600'
+                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers?.engagement === 'High Decay' ? 'text-red-600' : 'text-green-600'
                                     }`}>
-                                    {analysisResult.decline_drivers.engagement}
+                                    {analysisResult.decline_drivers?.engagement || 'N/A'}
                                 </div>
                             </div>
 
                             <div className="bg-white border border-gray-200 p-4 rounded-xl">
                                 <div className="text-xs font-medium text-gray-500 mb-1">Sentiment</div>
-                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers.sentiment === 'Negative Shift' ? 'text-red-600' : 'text-green-600'
+                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers?.sentiment === 'Negative Shift' ? 'text-red-600' : 'text-green-600'
                                     }`}>
-                                    {analysisResult.decline_drivers.sentiment}
+                                    {analysisResult.decline_drivers?.sentiment || 'N/A'}
                                 </div>
                             </div>
 
                             <div className="bg-white border border-gray-200 p-4 rounded-xl">
                                 <div className="text-xs font-medium text-gray-500 mb-1">Influencer</div>
-                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers.influencer === 'Disengaging' ? 'text-red-600' : 'text-green-600'
+                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers?.influencer === 'Disengaging' ? 'text-red-600' : 'text-green-600'
                                     }`}>
-                                    {analysisResult.decline_drivers.influencer}
+                                    {analysisResult.decline_drivers?.influencer || 'N/A'}
                                 </div>
                             </div>
 
                             <div className="bg-white border border-gray-200 p-4 rounded-xl">
                                 <div className="text-xs font-medium text-gray-500 mb-1">Saturation</div>
-                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers.saturation === 'Saturated' ? 'text-red-600' : 'text-green-600'
+                                <div className={`text-sm font-semibold ${analysisResult.decline_drivers?.saturation === 'Saturated' ? 'text-red-600' : 'text-green-600'
                                     }`}>
-                                    {analysisResult.decline_drivers.saturation}
+                                    {analysisResult.decline_drivers?.saturation || 'N/A'}
                                 </div>
                             </div>
                         </div>
@@ -188,39 +188,39 @@ const Agents = () => {
                                     <div className="bg-blue-50 p-4 rounded-xl">
                                         <div className="text-xs font-medium text-gray-600 mb-2">Engagement Trend</div>
                                         <div className="flex items-end gap-1 h-16">
-                                            {analysisResult.graph_data.engagement_trend.map((val, idx) => (
+                                            {analysisResult.graph_data?.engagement_trend ? analysisResult.graph_data.engagement_trend.map((val, idx) => (
                                                 <div
                                                     key={idx}
                                                     className="flex-1 bg-blue-500 rounded-t"
                                                     style={{ height: `${val * 100}%` }}
                                                 ></div>
-                                            ))}
+                                            )) : <div className="text-xs text-gray-400">No data</div>}
                                         </div>
                                     </div>
 
                                     <div className="bg-purple-50 p-4 rounded-xl">
                                         <div className="text-xs font-medium text-gray-600 mb-2">Sentiment Trend</div>
                                         <div className="flex items-end gap-1 h-16">
-                                            {analysisResult.graph_data.sentiment_trend.map((val, idx) => (
+                                            {analysisResult.graph_data?.sentiment_trend ? analysisResult.graph_data.sentiment_trend.map((val, idx) => (
                                                 <div
                                                     key={idx}
                                                     className="flex-1 bg-purple-500 rounded-t"
                                                     style={{ height: `${Math.abs(val) * 50 + 50}%` }}
                                                 ></div>
-                                            ))}
+                                            )) : <div className="text-xs text-gray-400">No data</div>}
                                         </div>
                                     </div>
 
                                     <div className="bg-green-50 p-4 rounded-xl">
                                         <div className="text-xs font-medium text-gray-600 mb-2">Influencer Trend</div>
                                         <div className="flex items-end gap-1 h-16">
-                                            {analysisResult.graph_data.influencer_trend.map((val, idx) => (
+                                            {analysisResult.graph_data?.influencer_trend ? analysisResult.graph_data.influencer_trend.map((val, idx) => (
                                                 <div
                                                     key={idx}
                                                     className="flex-1 bg-green-500 rounded-t"
                                                     style={{ height: `${val * 100}%` }}
                                                 ></div>
-                                            ))}
+                                            )) : <div className="text-xs text-gray-400">No data</div>}
                                         </div>
                                     </div>
                                 </div>
