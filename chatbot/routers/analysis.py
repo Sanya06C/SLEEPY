@@ -50,22 +50,11 @@ async def analyze_brand(brand_id: str):
         "campaign_name": f"Global Campaign {datetime.now().year}",
         "collapse_eta_days": f"{random.randint(14, 45)} Days",
         "decline_probability": decline_prob,
-        "decline_score": decline_prob * 100, # React expects this key
+        "decline_score": decline_prob * 100,
         "health_score": max(0, min(100, health_score)),
         "lifecycle_stage": "Decline" if decline_prob > 0.6 else "Plateau",
-        "decline_drivers": {
-            "engagement": "High Decay" if decline_prob > 0.5 else "Stable",
-            "sentiment": "Negative Shift",
-            "influencer": "Disengaging",
-            "saturation": "Saturated"
-        },
-        "explainable_insights": ai_result["explanation"], # Real Text
-        "executive_summary": ai_result["explanation"][:200] + "...", # Snippet for React
-        "graph_data": {
-            "engagement_trend": [0.8, 0.75, 0.7, 0.6, 0.55, 0.45, 0.3],
-            "sentiment_trend": [0.6, 0.5, 0.2, -0.1, -0.4, -0.6, -0.7],
-            "influencer_trend": [0.9, 0.85, 0.8, 0.6, 0.4, 0.2, 0.1]
-        }
+        "explainable_insights": ai_result["explanation"],
+        "executive_summary": "Trend ranking analysis ready."
     }
 
 @router.post("/forecast/run")

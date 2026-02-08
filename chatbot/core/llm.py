@@ -1,31 +1,42 @@
-from google import genai
-from chatbot.core.config import Config
-from chatbot.core.prompt import build_prompt
+from openai import OpenAI
 from typing import List, Dict
+import os
+from dotenv import load_dotenv, find_dotenv
 
-class GeminiClient:
+load_dotenv(find_dotenv('chatbot/.env'))
+
+class FeatherlessClient:
     def __init__(self):
-        # New SDK Initialization
-        self.client = genai.Client(api_key=Config.GEMINI_API_KEY)
-        self.model_name = Config.MODEL_NAME
+        self.client = OpenAI(
+            base_url="https://api.featherless.ai/v1",
+            api_key=os.getenv("FEATHERLESS_API_KEY"),
+        )
+        self.model_name = "meta-llama/Meta-Llama-3.1-70B-Instruct"
 
     def generate_reply(self, user_input: str, history: List[Dict[str, str]] = None) -> str:
         if history is None:
             history = []
             
-        try:
-            # Deterministic prompt construction (text-based)
-            prompt = build_prompt(user_input, history)
-            
-            # New SDK usage
-            response = self.client.models.generate_content(
-                model=self.model_name,
-                contents=prompt
-            )
-            
-            return response.text
-        except Exception as e:
-            return f"Error: {str(e)}"
+        # Build messages in OpenAI format
+        messages = [{"role": "system", "content": "You are an expert marketing analyst specializing in brand decline analysis and campaign optimization."}]
+        
+        # Add history messages
+        for msg in history:
+            role = msg.get("role", "user")
+            content = msg.get("content", "")
+            messages.append({"role": role, "content": content})
+        
+        # Add current user message
+        messages.append({"role": "user", "content": user_input})
+        
+        # Call Featherless API with timeout
+        response = self.client.chat.completions.create(
+            model=self.model_name,
+            messages=messages,
+            timeout=20
+        )
+        
+        return response.choices[0].message.content
 
 # Singleton instance
-llm_client = GeminiClient()
+llm_client = FeatherlessClient()
