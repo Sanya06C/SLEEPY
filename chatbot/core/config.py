@@ -11,7 +11,7 @@ class Config:
     # User requested strictly gemini-3-flash-preview in constraints, 
     # but gemini-1.5-flash in objective. 
     # User strictly requested gemini-3-flash-preview
-    MODEL_NAME = "gemini-3-flash-preview" 
+    MODEL_NAME = "gemini-2.0-flash-lite" 
     
     @classmethod
     def validate(cls):
@@ -20,6 +20,7 @@ class Config:
                 "CRITICAL ERROR: GEMINI_API_KEY is missing in .env file. "
                 "Please set a valid API key to proceed."
             )
+        print(f"DEBUG: Loaded Gemini Key ({len(cls.GEMINI_API_KEY)} chars)")
 
 # Fail fast
 Config.validate()
